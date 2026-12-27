@@ -304,3 +304,114 @@ its stipend is fixed.
 
 This allows each employee to display the correct role and salary
 even though they are all stored in the same array.
+
+## Question 4 — Abstraction (Student Notification Service)
+
+This program simulates a student notification system that allows
+the faculty to send notices to students through SMS, email and
+push notifications.
+
+Each notification type has its own way of validating recipients
+and calculating the cost of sending a message.
+
+### Classes and Their Functions
+
+- Notification — An abstract class that contains the common fields and methods shared by all notification types.
+- Schedulable — An interface that allows certain notifications to be scheduled.
+- SmsNotification — Validates phone numbers and charges GHS 0.05 for every 160 characters or part of 160.
+- EmailNotification — Validates email addresses and sends notifications at no cost.
+- PushNotification — Validates device tokens and sends notifications at no cost.
+- NotificationService — Stores notifications, sends them, calculates the total cost and schedules eligible notifications.
+
+### How to Compile and Run
+
+From the repository root, run the following commands.
+
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Program Output
+
+```text
+SEND TEST
+SMS | 0241234567 | Class starts at 9 am. | GHS 0.05
+Email | ama@example.com | Results are out. | GHS 0.00
+Push | tok_12345678 | New lecture slides available. | GHS 0.00
+SMS failed: invalid recipient 1241234567
+Email failed: invalid recipient ama.smith@example
+Push failed: invalid recipient tok_123
+SMS | 0559876543 | The exam venue has changed to ... | GHS 0.10
+Total cost: GHS 0.15
+SCHEDULE TEST
+SMS to 0241234567 scheduled for 2027-01-05 08:00
+Email to ama@example.com scheduled for 2027-01-05 08:00
+SMS to 0559876543 scheduled for 2027-01-05 08:00
+```
+
+### Testing the Abstract Class
+
+I attempted to create an object of the Notification class inside
+the main method using the following code.
+
+```text
+Notification test = new Notification("0241234567", "Hello");
+```
+
+The compiler produced the following error.
+
+```text
+java: Notification is abstract; cannot be instantiated
+```
+
+### Explanation
+
+The error occurred because Notification was declared as an
+abstract class. In Java, an object of an abstract class cannot
+be created directly.
+
+The Notification class contains abstract methods such as
+getChannel(), isValidRecipient() and getCost() which have no
+implementation in the class itself.
+
+Each subclass provides its own implementation of these methods
+depending on the type of notification being sent.
+
+For example, an SMS notification requires a phone number, while
+an email notification requires an email address.
+
+### Why is Notification an abstract class?
+
+I used an abstract class because all notification types share
+certain properties and behaviours.
+
+Every notification has a recipient and a message. They also
+share the same send() method.
+
+Using an abstract class allows me to write this common code
+once and allow the subclasses to inherit it.
+
+However, since each notification type validates its recipient
+and calculates its cost differently, these methods were declared
+abstract so that each subclass could provide its own implementation.
+
+### Why is Schedulable an interface?
+
+I used an interface because scheduling is an additional feature
+that only some notification types support.
+
+Both SmsNotification and EmailNotification implement the
+Schedulable interface because they can be scheduled.
+
+PushNotification does not implement the interface because it
+does not support scheduling.
+
+This allows me to provide scheduling functionality to only the
+notification types that require it without forcing every
+notification to have a schedule() method.
+
+## Acknowledgements
+
+While working on this assignment, I had AI as a study aid to help me make sense of some concepts and error messages, and some support in putting this README together. The code is my own work.
