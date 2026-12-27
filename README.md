@@ -210,3 +210,97 @@ assigned to it.
 
 Declaring the method final ensures that all subclasses use the same
 implementation inherited from Vehicle.
+
+## Question 3 — Polymorphism (Staff Payroll)
+
+This program simulates a payroll system that calculates the salaries
+of different types of employees depending on how they are paid.
+
+All four types of employees are stored in a single Employee array.
+Each employee calculates their own pay based on their role.
+
+### Classes and Their Functions
+
+- Employee — Receives a fixed monthly salary.
+- HourlyEmployee — Receives payment based on the number of hours worked. Any extra hours above 160 are paid at 1.5 times the normal hourly rate.
+- CommissionEmployee — Receives a base salary together with a commission on sales.
+- Intern — Receives a fixed monthly stipend of GHS 1,200.
+- Payroll — Calculates the total payroll, employee bonuses and provides a description of each employee.
+
+### How to Compile and Run
+
+From the repository root, run the following commands.
+
+```bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Program Output
+
+```text
+ID: S001 | Name: Ama | Role: Salaried | Pay: GHS 5000.00
+Ama is paid a fixed amount.
+ID: S002 | Name: Kojo | Role: Hourly | Pay: GHS 4750.00
+Kojo worked 180.0 hours.
+ID: S003 | Name: Esi | Role: Commission | Pay: GHS 2500.00
+Esi sold GHS 10000.00.
+ID: S004 | Name: Yaw | Role: Intern | Pay: GHS 1200.00
+Yaw is paid a fixed amount.
+Total payroll: GHS 13450.00
+Kojo's 10% bonus: GHS 475.00
+Kojo's 15% bonus: GHS 712.50
+Pay at 160 hours: GHS 4000.00
+Rejected: Hours cannot be negative
+```
+
+### Compile-time Polymorphism
+
+I implemented compile-time polymorphism through method overloading
+in the Payroll class.
+
+```text
+calculateBonus(Employee e)
+calculateBonus(Employee e, double percent)
+```
+
+Both methods have the same name but different parameters.
+The first method calculates a default bonus of 10%, while the
+second method allows a different percentage to be specified.
+
+The compiler determines which method to use based on the arguments
+provided when the method is called.
+
+### Run-time Polymorphism
+
+I implemented run-time polymorphism through method overriding.
+
+The HourlyEmployee and CommissionEmployee classes override the
+calculatePay() method because they calculate their salaries
+differently from a normal salaried employee.
+
+The subclasses also override the getRole() method to return
+their respective roles.
+
+Java determines which implementation of an overridden method to
+execute at run time based on the actual object being used.
+
+### Why does each employee print the correct role even though the array type is Employee[]?
+
+Although the array is declared as Employee[], each object stored
+in the array retains its actual class.
+
+The toString() method in the Employee class calls getRole() and
+calculatePay().
+
+For example, when Java encounters an HourlyEmployee object, it
+calls the getRole() and calculatePay() methods in the
+HourlyEmployee class.
+
+Similarly, an Intern object uses its own getRole() method but
+inherits the calculatePay() method from the Employee class since
+its stipend is fixed.
+
+This allows each employee to display the correct role and salary
+even though they are all stored in the same array.
